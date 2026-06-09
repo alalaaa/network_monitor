@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Alerty — netmonitor{% endblock %}
+
+{% block content %}
+
+<p class="text-[15px] font-medium text-[#111] dark:text-[#eee] mb-5">Alerty</p>
+
+<div id="alerts-list">
+  {% include "scanner/partials/alerts_list.html" %}
+</div>
+
+{% endblock %}

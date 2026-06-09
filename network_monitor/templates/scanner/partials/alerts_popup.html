@@ -1,0 +1,27 @@
+{% if unread_alerts %}
+  <div class="space-y-2">
+    {% for alert in unread_alerts %}
+      <div class="rounded-lg border border-[#eee] dark:border-[#2a2a2a] bg-[#fcfcfb] dark:bg-[#181818] px-3 py-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[13px] leading-5 text-[#222] dark:text-[#ddd]">{{ alert.message }}</p>
+            <p class="mono mt-1.5 text-[11px] text-[#aaa] dark:text-[#555]">{{ alert.created_at|date:"d.m.Y H:i:s" }}</p>
+          </div>
+          <button hx-post="{% url 'mark_alert_read' alert.pk %}"
+                  hx-target="#alerts-popover-content"
+                  hx-swap="innerHTML"
+                  hx-include="[name=csrfmiddlewaretoken]"
+                  class="shrink-0 rounded-md border border-[#e8e8e8] dark:border-[#333] px-2 py-1 text-[12px]
+                         text-[#777] dark:text-[#777] hover:text-[#111] dark:hover:text-[#eee]">
+            ok
+          </button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="px-4 py-8 text-center text-[13px] text-[#aaa] dark:text-[#555]">
+    Brak nowych alertow
+  </div>
+{% endif %}
+{% csrf_token %}

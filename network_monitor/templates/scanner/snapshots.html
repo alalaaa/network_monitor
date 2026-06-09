@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Snapshoty - netmonitor{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
+  <div>
+    <p class="text-[14px] text-[#8c7d70] dark:text-[#b8b8b8]">Archiwalne stany sieci</p>
+    <h1 class="mt-2 text-[34px] leading-tight font-semibold tracking-tight text-[#151313] dark:text-[#f2f2f2]">Snapshoty</h1>
+  </div>
+  <form method="post" action="{% url 'create_snapshot' %}">
+    {% csrf_token %}
+    <button type="submit"
+            class="rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#f1f1f1] dark:text-[#111] dark:hover:bg-white">
+      Zapisz snapshot teraz
+    </button>
+  </form>
+</div>
+
+<div class="frosted overflow-hidden rounded-[24px] border border-white/70 bg-white/72 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+  <table class="w-full min-w-[920px] table-fixed">
+    <thead>
+      <tr class="border-b border-[#e4d5c7] dark:border-[#3a3a3a]">
+        <th class="w-[180px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Czas</th>
+        <th class="w-[180px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Siec</th>
+        <th class="w-[120px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Urzadzenia</th>
+        <th class="w-[120px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Nieznane</th>
+        <th class="w-[120px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Blacklist</th>
+        <th class="w-[120px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Porty</th>
+        <th class="w-[120px] px-5 py-4"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-[#e9ded3] dark:divide-[#343434]">
+      {% for snapshot in snapshots %}
+        <tr class="hover:bg-white/80 dark:hover:bg-[#2d2d2d] transition-colors">
+          <td class="px-5 py-4 mono text-[13px] text-[#4f463f] dark:text-[#d6d6d6]">{{ snapshot.created_at|date:"d.m.Y H:i" }}</td>
+          <td class="px-5 py-4 mono text-[13px] text-[#4f463f] dark:text-[#d6d6d6]">{{ snapshot.network_address }}</td>
+          <td class="px-5 py-4 text-[14px] text-[#151313] dark:text-[#f2f2f2]">{{ snapshot.devices_total }}</td>
+          <td class="px-5 py-4 text-[14px] {% if snapshot.devices_unknown %}text-red-500{% else %}text-[#151313] dark:text-[#f2f2f2]{% endif %}">{{ snapshot.devices_unknown }}</td>
+          <td class="px-5 py-4 text-[14px] {% if snapshot.devices_blacklisted %}text-red-600{% else %}text-[#151313] dark:text-[#f2f2f2]{% endif %}">{{ snapshot.devices_blacklisted }}</td>
+          <td class="px-5 py-4 text-[14px] text-[#151313] dark:text-[#f2f2f2]">{{ snapshot.devices_with_open_ports }}</td>
+          <td class="px-5 py-4 text-right">
+            <a href="{% url 'snapshot_detail' snapshot.pk %}"
+               class="rounded-full border border-[#d8c6b8] dark:border-[#555] bg-white/58 px-4 py-2 text-[13px] text-[#3f3934] dark:text-[#e0e0e0] hover:bg-white/90 dark:bg-[#2f2f2f] dark:hover:bg-[#3a3a3a]">
+              szczegoly
+            </a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7" class="px-6 py-14 text-center text-[14px] text-[#8c7d70] dark:text-[#777]">
+            Brak snapshotow. Zapisz pierwszy stan sieci.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

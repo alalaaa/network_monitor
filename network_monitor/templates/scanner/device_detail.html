@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Urzadzenie - netmonitor{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6">
+  <div>
+    <a href="{% url 'dashboard' %}" class="text-[14px] text-[#6f6860] dark:text-[#b6b6b6] hover:text-[#151313] dark:hover:text-white">wroc do przegladu</a>
+    <h1 class="text-[34px] leading-tight font-semibold tracking-tight text-[#151313] dark:text-[#f2f2f2] mt-3">
+      {{ device.label|default:device.hostname|default:device.mac_address }}
+    </h1>
+    <p class="mt-2 text-[14px] text-[#75685f] dark:text-[#b8b8b8]">
+      {{ device.vendor|default:"Brak producenta" }} - {{ device.get_device_type_display }}
+    </p>
+  </div>
+  <form method="post" action="{% url 'scan_device_ports' device.pk %}">
+    {% csrf_token %}
+    <button type="submit"
+            class="rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#f1f1f1] dark:text-[#111] dark:hover:bg-white">
+      Skanuj porty
+    </button>
+  </form>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-4 mb-6">
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#5f5147] dark:text-[#d2d2d2] uppercase tracking-widest font-semibold mb-4">Klasyfikacja</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="rounded-[18px] border border-[#e9ded3] bg-white/60 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+        <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Typ</p>
+        <p class="mt-1 text-[18px] font-semibold text-[#151313] dark:text-[#f2f2f2]">{{ device.get_device_type_display }}</p>
+      </div>
+      <div class="rounded-[18px] border border-[#e9ded3] bg-white/60 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+        <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Producent</p>
+        <p class="mt-1 text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">{{ device.vendor|default:"-" }}</p>
+      </div>
+      <div class="rounded-[18px] border border-[#e9ded3] bg-white/60 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+        <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Hostname</p>
+        <p class="mt-1 text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">{{ device.hostname|default:"-" }}</p>
+      </div>
+    </div>
+    {% if suggested_type != "unknown" and device.device_type == "unknown" %}
+      <form method="post" action="{% url 'apply_suggested_device_type' device.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit"
+                class="rounded-full border border-[#d8c6b8] bg-white/60 px-4 py-2 text-[14px] font-medium text-[#3f3934] hover:bg-white dark:border-[#555] dark:bg-[#2f2f2f] dark:text-[#e0e0e0] dark:hover:bg-[#3a3a3a]">
+          Ustaw sugerowany typ
+        </button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#5f5147] dark:text-[#d2d2d2] uppercase tracking-widest font-semibold mb-4">Typ urzadzenia</p>
+    <form method="post" action="{% url 'update_device_type' device.pk %}" class="space-y-3">
+      {% csrf_token %}
+      <select name="device_type"
+              class="w-full text-[15px] border border-[#d8c6b8] dark:border-[#555] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#2f2f2f]">
+        {% for value, label in device_types %}
+          <option value="{{ value }}" {% if device.device_type == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit"
+              class="w-full rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#f1f1f1] dark:text-[#111] dark:hover:bg-white">
+        Zapisz typ
+      </button>
+    </form>
+    <div class="mt-5 border-t border-[#e9ded3] pt-4 dark:border-[#343434]">
+      <form method="post" action="{% url 'toggle_device_blacklist' device.pk %}">
+        {% csrf_token %}
+        <button type="submit"
+                class="w-full rounded-full border border-red-200 px-4 py-2.5 text-[14px] font-medium text-red-500 hover:bg-red-50 dark:border-red-900/60 dark:hover:bg-red-950/30">
+          {% if device.is_blacklisted %}Usun z blacklist{% else %}Dodaj do blacklist{% endif %}
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#5f5147] dark:text-[#d2d2d2] uppercase tracking-widest font-semibold mb-4">Informacje</p>
+    <dl class="grid grid-cols-[120px_1fr] gap-y-3 text-[14px]">
+      <dt class="text-[#75685f] dark:text-[#b8b8b8]">IP</dt>
+      <dd class="mono text-[#151313] dark:text-[#f2f2f2]">{{ device.ip_address|default:"-" }}</dd>
+      <dt class="text-[#75685f] dark:text-[#b8b8b8]">MAC</dt>
+      <dd class="mono text-[#151313] dark:text-[#f2f2f2]">{{ device.mac_address }}</dd>
+      <dt class="text-[#75685f] dark:text-[#b8b8b8]">Status</dt>
+      <dd>
+        {% if device.is_blacklisted %}
+          <span class="text-red-600">blacklist</span>
+        {% elif device.is_known %}
+          <span class="text-[#16a34a]">znane</span>
+        {% else %}
+          <span class="text-red-500">nieznane</span>
+        {% endif %}
+      </dd>
+      <dt class="text-[#75685f] dark:text-[#b8b8b8]">Pierwszy raz</dt>
+      <dd class="mono text-[#151313] dark:text-[#f2f2f2]">{{ device.first_seen|date:"d.m.Y H:i:s" }}</dd>
+      <dt class="text-[#75685f] dark:text-[#b8b8b8]">Ostatnio</dt>
+      <dd class="mono text-[#151313] dark:text-[#f2f2f2]">{{ device.last_seen|date:"d.m.Y H:i:s" }}</dd>
+    </dl>
+  </section>
+
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#5f5147] dark:text-[#d2d2d2] uppercase tracking-widest font-semibold mb-4">Porty i diagnoza</p>
+    <p class="text-[14px] leading-5 text-[#3f3934] dark:text-[#d0d0d0] mb-4">
+      {{ device.host_diagnosis|default:"Brak diagnozy. Uruchom skanowanie sieci." }}
+    </p>
+    <p class="mono text-[14px] text-[#151313] dark:text-[#f2f2f2]">{{ device.open_ports|default:"Brak zapisanych otwartych portow" }}</p>
+    {% if device.port_scan_status %}
+      <p class="text-[13px] text-[#75685f] dark:text-[#b8b8b8] mt-3">{{ device.port_scan_status }}</p>
+    {% endif %}
+    {% if device.ports_scanned_at %}
+      <p class="mono text-[12px] text-[#75685f] dark:text-[#a8a8a8] mt-2">Skan: {{ device.ports_scanned_at|date:"d.m.Y H:i:s" }}</p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 dark:border-[#3a3a3a] dark:bg-[#242424]/98 overflow-hidden">
+    <div class="border-b border-[#e9ded3] dark:border-[#343434] px-5 py-3">
+      <p class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Zdarzenia</p>
+    </div>
+    <div class="divide-y divide-[#e9ded3] dark:divide-[#343434]">
+      {% for event in events %}
+        <div class="px-5 py-3 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[14px] text-[#151313] dark:text-[#f2f2f2]">{{ event.get_event_type_display }}</p>
+            <p class="mono text-[12px] text-[#75685f] dark:text-[#a8a8a8] mt-1">{{ event.ip_address|default:"-" }}</p>
+          </div>
+          <p class="mono text-[12px] text-[#75685f] dark:text-[#a8a8a8]">{{ event.timestamp|date:"d.m.Y H:i:s" }}</p>
+        </div>
+      {% empty %}
+        <div class="px-5 py-10 text-center text-[14px] text-[#8c7d70] dark:text-[#777]">Brak zdarzen</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 dark:border-[#3a3a3a] dark:bg-[#242424]/98 overflow-hidden">
+    <div class="border-b border-[#e9ded3] dark:border-[#343434] px-5 py-3">
+      <p class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Alerty</p>
+    </div>
+    <div class="divide-y divide-[#e9ded3] dark:divide-[#343434]">
+      {% for alert in alerts %}
+        <div class="px-5 py-3">
+          <p class="text-[14px] text-[#151313] dark:text-[#f2f2f2]">{{ alert.message }}</p>
+          <p class="mono text-[12px] text-[#75685f] dark:text-[#a8a8a8] mt-1">{{ alert.created_at|date:"d.m.Y H:i:s" }}</p>
+        </div>
+      {% empty %}
+        <div class="px-5 py-10 text-center text-[14px] text-[#8c7d70] dark:text-[#777]">Brak alertow</div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+{% endblock %}

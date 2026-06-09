@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Ustawienia - netmonitor{% endblock %}
+
+{% block content %}
+
+<div class="mb-6">
+  <h1 class="text-[22px] font-semibold tracking-tight text-[#111] dark:text-[#eee] mb-2">Ustawienia skanowania</h1>
+  <p class="text-[14px] text-[#777] dark:text-[#777]">Zakres sieci, automatyczne skanowanie i parametry skanowania portow.</p>
+</div>
+
+<form method="post" action="{% url 'update_scan_settings' %}"
+      class="bg-white dark:bg-[#1a1a1a] border border-[#e8e8e8] dark:border-[#2a2a2a] rounded-xl px-6 py-6 space-y-6 max-w-3xl">
+  {% csrf_token %}
+
+  <div>
+    <label class="block text-[13px] font-medium text-[#555] dark:text-[#888] mb-2">Zakres sieci</label>
+    <input type="text" name="network_address" value="{{ network.network_address }}"
+           class="mono w-full text-[14px] border border-[#e0e0e0] dark:border-[#333] rounded-lg px-3 py-2
+                  text-[#111] dark:text-[#eee] bg-white dark:bg-[#222] focus:outline-none focus:border-[#111] dark:focus:border-[#666]" />
+    <p class="mt-2 text-[12px] text-[#999] dark:text-[#555]">Format np. 192.168.1.0/24</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-[13px] font-medium text-[#555] dark:text-[#888] mb-2">Interwal automatycznego skanu (min)</label>
+      <input type="number" min="1" max="1440" name="scan_interval_minutes" value="{{ network.scan_interval_minutes }}"
+             class="mono w-full text-[14px] border border-[#e0e0e0] dark:border-[#333] rounded-lg px-3 py-2
+                    text-[#111] dark:text-[#eee] bg-white dark:bg-[#222] focus:outline-none focus:border-[#111] dark:focus:border-[#666]" />
+    </div>
+    <div>
+      <label class="block text-[13px] font-medium text-[#555] dark:text-[#888] mb-2">Timeout portu (s)</label>
+      <input type="number" min="0.1" max="10" step="0.1" name="port_scan_timeout" value="{{ network.port_scan_timeout }}"
+             class="mono w-full text-[14px] border border-[#e0e0e0] dark:border-[#333] rounded-lg px-3 py-2
+                    text-[#111] dark:text-[#eee] bg-white dark:bg-[#222] focus:outline-none focus:border-[#111] dark:focus:border-[#666]" />
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-[13px] font-medium text-[#555] dark:text-[#888] mb-2">Porty do skanowania</label>
+    <textarea name="port_scan_ports" rows="3"
+              class="mono w-full text-[14px] border border-[#e0e0e0] dark:border-[#333] rounded-lg px-3 py-2
+                     text-[#111] dark:text-[#eee] bg-white dark:bg-[#222] focus:outline-none focus:border-[#111] dark:focus:border-[#666]">{{ network.port_scan_ports }}</textarea>
+    <p class="mt-2 text-[12px] text-[#999] dark:text-[#555]">Porty oddziel przecinkami, np. 22,80,443,8080.</p>
+  </div>
+
+  <div class="flex justify-end">
+    <button type="submit"
+            class="text-[14px] text-[#111] dark:text-[#eee] border border-[#e0e0e0] dark:border-[#333]
+                   bg-white dark:bg-[#222] hover:bg-[#f5f5f3] dark:hover:bg-[#2a2a2a]
+                   rounded-lg px-4 py-2 transition-colors font-medium">
+      Zapisz ustawienia
+    </button>
+  </div>
+</form>
+
+<div class="mt-6 mb-6">
+  <h2 class="text-[22px] font-semibold tracking-tight text-[#111] dark:text-[#eee] mb-2">Reguly alertow</h2>
+  <p class="text-[14px] text-[#777] dark:text-[#777]">Wybierz, ktore zdarzenia maja tworzyc alerty w aplikacji.</p>
+</div>
+
+<form method="post" action="{% url 'update_alert_rules' %}"
+      class="frosted bg-white/64 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[24px] px-6 py-6 space-y-4 max-w-3xl">
+  {% csrf_token %}
+  <label class="flex items-center justify-between gap-4 rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+    <span class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Nowe nieznane urzadzenie</span>
+    <input type="checkbox" name="alert_new_device" {% if alert_rules.alert_new_device %}checked{% endif %} class="h-5 w-5">
+  </label>
+  <label class="flex items-center justify-between gap-4 rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+    <span class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Urzadzenie z blacklist widoczne w sieci</span>
+    <input type="checkbox" name="alert_blacklisted_device" {% if alert_rules.alert_blacklisted_device %}checked{% endif %} class="h-5 w-5">
+  </label>
+  <label class="flex items-center justify-between gap-4 rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+    <span class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Otwarte porty po skanie portow</span>
+    <input type="checkbox" name="alert_open_ports" {% if alert_rules.alert_open_ports %}checked{% endif %} class="h-5 w-5">
+  </label>
+  <label class="flex items-center justify-between gap-4 rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+    <span class="text-[15px] font-medium text-[#151313] dark:text-[#f2f2f2]">Zmiana IP znanego urzadzenia</span>
+    <input type="checkbox" name="alert_ip_change" {% if alert_rules.alert_ip_change %}checked{% endif %} class="h-5 w-5">
+  </label>
+  <div class="flex justify-end">
+    <button type="submit"
+            class="rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#f1f1f1] dark:text-[#111] dark:hover:bg-white">
+      Zapisz reguly
+    </button>
+  </div>
+</form>
+
+{% endblock %}

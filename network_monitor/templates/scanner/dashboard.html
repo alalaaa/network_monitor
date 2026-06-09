@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Przeglad - netmonitor{% endblock %}
+
+{% block content %}
+
+<div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+  <div>
+    <p class="text-[14px] text-[#8c7d70] dark:text-[#777] mono">{{ network.network_address }}</p>
+    <h1 class="mt-2 text-[42px] leading-none font-semibold tracking-tight text-[#151313] dark:text-[#f2f2f2]">Przeglad sieci</h1>
+  </div>
+  <a href="{% url 'scan_settings' %}"
+     class="frosted self-start md:self-auto rounded-full border border-white/70 bg-white/42 px-5 py-2.5 text-[15px] font-medium text-[#4f4944] hover:bg-white/75 dark:border-[#3a3a3a] dark:bg-[#242424]/98 dark:text-[#f0f0f0]">
+    Ustawienia
+  </a>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/48 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest mb-2">Wszystkie</p>
+    <p class="text-4xl font-semibold text-[#151313] dark:text-[#eee] tracking-tight">{{ devices_total }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/48 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest mb-2">Znane</p>
+    <p class="text-4xl font-semibold text-[#151313] dark:text-[#eee] tracking-tight">{{ devices_known }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/48 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest mb-2">Nieznane</p>
+    <p class="text-4xl font-semibold tracking-tight {% if devices_unknown > 0 %}text-red-500{% else %}text-[#151313] dark:text-[#eee]{% endif %}">{{ devices_unknown }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/48 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest mb-2">Blacklist</p>
+    <p class="text-4xl font-semibold tracking-tight {% if devices_blacklisted > 0 %}text-red-600{% else %}text-[#151313] dark:text-[#eee]{% endif %}">{{ devices_blacklisted }}</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 mb-8">
+  <div class="frosted bg-white/52 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[24px] px-6 py-5">
+    <div class="flex items-center justify-between mb-5">
+      <p class="text-[16px] font-medium text-[#151313] dark:text-[#eee]">Aktywnosc ostatnie 7 dni</p>
+      <div class="hidden sm:flex items-center gap-4 text-[12px] text-[#777] dark:text-[#777]">
+        <span><span class="inline-block w-2 h-2 rounded-full bg-[#151313] dark:bg-[#eee] mr-1"></span>Zdarzenia</span>
+        <span><span class="inline-block w-2 h-2 rounded-full bg-red-500 mr-1"></span>Alerty</span>
+        <span><span class="inline-block w-2 h-2 rounded-full bg-[#16a34a] mr-1"></span>Pakiety</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-7 gap-3 h-44 items-end">
+      {% for day in chart_days %}
+        <div class="h-full flex flex-col justify-end gap-2">
+          <div class="flex items-end justify-center gap-1 h-32">
+            <div title="Zdarzenia: {{ day.events }}" class="w-3 rounded-t bg-[#151313] dark:bg-[#eee]" style="height: {% widthratio day.events max_chart_value 100 %}%"></div>
+            <div title="Alerty: {{ day.alerts }}" class="w-3 rounded-t bg-red-500" style="height: {% widthratio day.alerts max_chart_value 100 %}%"></div>
+            <div title="Pakiety: {{ day.packets }}" class="w-3 rounded-t bg-[#16a34a]" style="height: {% widthratio day.packets max_chart_value 100 %}%"></div>
+          </div>
+          <p class="mono text-center text-[11px] text-[#999] dark:text-[#555]">{{ day.label }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 xl:grid-cols-1 gap-3">
+    <div class="frosted bg-white/52 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[22px] px-5 py-4">
+      <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest">Alerty 24h</p>
+      <p class="text-3xl font-semibold {% if alerts_24h %}text-red-500{% else %}text-[#151313] dark:text-[#eee]{% endif %} mt-2">{{ alerts_24h }}</p>
+    </div>
+    <div class="frosted bg-white/52 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[22px] px-5 py-4">
+      <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest">Nowe 7 dni</p>
+      <p class="text-3xl font-semibold text-[#151313] dark:text-[#eee] mt-2">{{ new_devices_7d }}</p>
+    </div>
+    <div class="frosted bg-white/52 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[22px] px-5 py-4">
+      <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest">Zdarzenia 24h</p>
+      <p class="text-3xl font-semibold text-[#151313] dark:text-[#eee] mt-2">{{ events_24h }}</p>
+    </div>
+    <div class="frosted bg-white/52 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[22px] px-5 py-4">
+      <p class="text-[12px] text-[#8c7d70] dark:text-[#555] uppercase tracking-widest">Pakiety 24h</p>
+      <p class="text-3xl font-semibold text-[#151313] dark:text-[#eee] mt-2">{{ packets_24h }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
+  <div>
+    <p class="text-[22px] font-semibold text-[#151313] dark:text-[#eee]">Urzadzenia</p>
+    <p class="text-[14px] text-[#8c7d70] dark:text-[#777]">Tabela jest odswiezana automatycznie, a skan mozesz uruchomic recznie.</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <form method="post" action="{% url 'manual_scan' %}">
+      {% csrf_token %}
+      <button type="submit"
+              class="rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#eee] dark:text-[#111] dark:hover:bg-white">
+        Skanuj teraz
+      </button>
+    </form>
+    <form method="post" action="{% url 'clear_scan_data' %}"
+          onsubmit="return confirm('Wyczyscic wszystkie urzadzenia, historie i alerty?')">
+      {% csrf_token %}
+      <button type="submit"
+              class="frosted text-[15px] text-red-500 border border-red-200 dark:border-red-900/60 bg-white/42 dark:bg-[#222]/90 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-full px-5 py-2.5 transition-colors font-medium">
+        Wyczysc dane
+      </button>
+    </form>
+  </div>
+</div>
+
+<form id="device-filters"
+      class="frosted bg-white/48 dark:bg-[#242424]/98 border border-white/70 dark:border-[#3a3a3a] rounded-[22px] px-4 py-4 mb-4 grid grid-cols-1 md:grid-cols-5 gap-3">
+  <input type="search" name="q" placeholder="Szukaj: nazwa, IP, MAC..."
+         hx-get="{% url 'devices_partial' %}" hx-trigger="keyup changed delay:250ms, search"
+         hx-target="#devices-table" hx-include="#device-filters"
+         class="text-[15px] border border-[#e5d8cc] dark:border-[#333] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#222] focus:outline-none focus:border-[#151313] dark:focus:border-[#666]" />
+  <select name="status" hx-get="{% url 'devices_partial' %}" hx-trigger="change" hx-target="#devices-table" hx-include="#device-filters"
+          class="text-[15px] border border-[#e5d8cc] dark:border-[#333] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#222]">
+    <option value="">Wszystkie statusy</option>
+    <option value="known">Tylko znane</option>
+    <option value="unknown">Tylko nieznane</option>
+    <option value="blacklisted">Tylko blacklist</option>
+  </select>
+  <select name="ports" hx-get="{% url 'devices_partial' %}" hx-trigger="change" hx-target="#devices-table" hx-include="#device-filters"
+          class="text-[15px] border border-[#e5d8cc] dark:border-[#333] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#222]">
+    <option value="">Dowolne porty</option>
+    <option value="open">Z otwartymi portami</option>
+    <option value="none">Bez otwartych portow</option>
+  </select>
+  <select name="label" hx-get="{% url 'devices_partial' %}" hx-trigger="change" hx-target="#devices-table" hx-include="#device-filters"
+          class="text-[15px] border border-[#e5d8cc] dark:border-[#333] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#222]">
+    <option value="">Dowolna nazwa</option>
+    <option value="missing">Bez wlasnej nazwy</option>
+  </select>
+  <select name="device_type" hx-get="{% url 'devices_partial' %}" hx-trigger="change" hx-target="#devices-table" hx-include="#device-filters"
+          class="text-[15px] border border-[#e5d8cc] dark:border-[#333] rounded-full px-4 py-2.5 text-[#151313] dark:text-[#eee] bg-white/70 dark:bg-[#222]">
+    <option value="">Dowolny typ</option>
+    <option value="unknown">Nieznany</option>
+    <option value="laptop">Laptop</option>
+    <option value="phone">Telefon</option>
+    <option value="router">Router</option>
+    <option value="tv">TV</option>
+    <option value="camera">Kamera</option>
+    <option value="iot">IoT</option>
+    <option value="printer">Drukarka</option>
+    <option value="other">Inne</option>
+  </select>
+</form>
+
+<div id="devices-table"
+     hx-get="{% url 'devices_partial' %}"
+     hx-trigger="load, every 15s"
+     hx-include="#device-filters"
+     hx-swap="innerHTML">
+  <div class="text-[14px] text-[#8c7d70] dark:text-[#555] py-4">Ladowanie...</div>
+</div>
+
+{% endblock %}

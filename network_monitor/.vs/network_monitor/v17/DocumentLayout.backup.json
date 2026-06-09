@@ -1,0 +1,186 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\urls.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\urls.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\admin.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:devices\\admin.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\updater.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\updater.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\apps.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\apps.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\detector.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\detector.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:devices\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\templates\\registration\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:templates\\registration\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\network_monitor\\settings.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:network_monitor\\settings.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\arp_scanner.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:scanner\\arp_scanner.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "apps.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\apps.py",
+              "RelativeDocumentMoniker": "scanner\\apps.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\apps.py",
+              "RelativeToolTip": "scanner\\apps.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAUAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-31T06:55:44.677Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "updater.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\updater.py",
+              "RelativeDocumentMoniker": "scanner\\updater.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\updater.py",
+              "RelativeToolTip": "scanner\\updater.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAyAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-31T06:55:25.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "detector.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\detector.py",
+              "RelativeDocumentMoniker": "scanner\\detector.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\detector.py",
+              "RelativeToolTip": "scanner\\detector.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T18:44:11.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "models.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\models.py",
+              "RelativeDocumentMoniker": "devices\\models.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\models.py",
+              "RelativeToolTip": "devices\\models.py",
+              "ViewState": "AgIAAB4AAAAAAAAAAADwvzUAAAA2AAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T18:42:37.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "admin.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\admin.py",
+              "RelativeDocumentMoniker": "devices\\admin.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\devices\\admin.py",
+              "RelativeToolTip": "devices\\admin.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvyAAAABSAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T18:33:17.821Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "login.html",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\templates\\registration\\login.html",
+              "RelativeDocumentMoniker": "templates\\registration\\login.html",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\templates\\registration\\login.html",
+              "RelativeToolTip": "templates\\registration\\login.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-03-30T18:10:54.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "settings.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\network_monitor\\settings.py",
+              "RelativeDocumentMoniker": "network_monitor\\settings.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\network_monitor\\settings.py",
+              "RelativeToolTip": "network_monitor\\settings.py",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAA+AAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T18:05:20.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "views.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\views.py",
+              "RelativeDocumentMoniker": "scanner\\views.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\views.py",
+              "RelativeToolTip": "scanner\\views.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABdAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T17:50:51.309Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "urls.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\urls.py",
+              "RelativeDocumentMoniker": "scanner\\urls.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\urls.py",
+              "RelativeToolTip": "scanner\\urls.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T17:49:24.333Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "arp_scanner.py",
+              "DocumentMoniker": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\arp_scanner.py",
+              "RelativeDocumentMoniker": "scanner\\arp_scanner.py",
+              "ToolTip": "C:\\Users\\Adam\\Documents\\Studia\\Bezpiecze\u0144stwo Sieci Bezprzewodowych\\network_monitor\\scanner\\arp_scanner.py",
+              "RelativeToolTip": "scanner\\arp_scanner.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAvAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALbSURBVDhPpZRRSFNhFMf/997dberVJiWtMNwIyehJm5RUoLkHoQcJKiQon3zopXyIJETsRQ2kQnxoINFTT71VID2p2DCSQtpot5jMaIK10ql3a9ruvr7v293cNQ2tHxzOdw6X/87OOd8n4NXKaUB6DBALdoAs6K9LihevxWvdcSO1ASGECiZW6UkxUn/FIugol\u002BIok348nVVe3somxTSqu6L8TBF3K\u002BYQl7FXTFysyJRGIJAIdP0L1L4bxmegFWrEOANP7gOfPxnBBiIIrMJ6gf2CJKxhXkwic7wKuOChXZMOZStlgjmrPcPEd2fn6wjUfoLQgIvG7C//yeTkJCKRCKanp9Ha2spz3d3dCIVCmJqaQnNzM88xymkrCtlyspWVlXC73aipqcHo6CiPPR4P6uvr4XK5MDIyAr/fj1QqhSNiAkHo0AypLStk9Pb2YnBwEOPj4/B6vfD5fNA0DcFgEA0NDVyMUSak0FX0XsPR23Ms3lZwYmICPT096OjogKqqaGxs5Hm73Y7h4WHuGWxAl2yqEotVnWOxSVDgfc7CKpuZmUE6ncbQ0BBaWlp4bwOBABYWFvIVsqmzVZKx5ltacjnyU7b4l4lcd5JPjvbMPEnDWN7hcJhybW0lJB5z5uwhrzC3tMwzotH84ptg\u002BXjcfONEZIwTp12kIi9yN0BG2sj/M0WiUrx4pVxcuVkmLX2zCP8tCAt7NeKRO4\u002Bs63KfTdR4cmxsjPtCmpqajNNO\u002BHj3Krs\u002B1hNVpobvxC63FRUOhT5fjA/9nbS7D6wDzyGp87DSzbfSAdmpV2gbFLprMvWbBsDxnrWh83qJEbHVYxiCbOROepXMpuEgtWPSd1TT4Sl077aHvMkutpT9iv1\u002BgsibzIpVYsNcxoFAugJRvRRrG497jNpbAvKM\u002Bnt79n09la2QEep/R\u002ButtdDWbKoySk09ICbDTmk17BSS4f1Izh7\u002BqYcF91z2uuQBfgN8FV7RIFLhdwAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-03-30T17:46:32.079Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

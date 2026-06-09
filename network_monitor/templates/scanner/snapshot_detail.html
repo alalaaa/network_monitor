@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Snapshot - netmonitor{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
+  <div>
+    <a href="{% url 'snapshots' %}" class="text-[14px] text-[#6f6860] dark:text-[#b6b6b6] hover:text-[#151313] dark:hover:text-white">wroc do snapshotow</a>
+    <h1 class="mt-3 text-[34px] leading-tight font-semibold tracking-tight text-[#151313] dark:text-[#f2f2f2]">
+      Snapshot {{ snapshot.created_at|date:"d.m.Y H:i" }}
+    </h1>
+    <p class="mt-2 mono text-[14px] text-[#75685f] dark:text-[#b8b8b8]">{{ snapshot.network_address }}</p>
+  </div>
+  <a href="{% url 'export_snapshot_pdf' snapshot.pk %}"
+     class="rounded-full bg-[#151313] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#2b2724] dark:bg-[#f1f1f1] dark:text-[#111] dark:hover:bg-white">
+    Pobierz PDF
+  </a>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/64 px-5 py-4 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Wszystkie</p>
+    <p class="mt-2 text-3xl font-semibold">{{ snapshot.devices_total }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/64 px-5 py-4 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Znane</p>
+    <p class="mt-2 text-3xl font-semibold">{{ snapshot.devices_known }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/64 px-5 py-4 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Nieznane</p>
+    <p class="mt-2 text-3xl font-semibold {% if snapshot.devices_unknown %}text-red-500{% endif %}">{{ snapshot.devices_unknown }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/64 px-5 py-4 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Blacklist</p>
+    <p class="mt-2 text-3xl font-semibold {% if snapshot.devices_blacklisted %}text-red-600{% endif %}">{{ snapshot.devices_blacklisted }}</p>
+  </div>
+  <div class="frosted rounded-[22px] border border-white/70 bg-white/64 px-5 py-4 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+    <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Bez typu</p>
+    <p class="mt-2 text-3xl font-semibold">{{ snapshot.devices_without_type }}</p>
+  </div>
+</div>
+
+{% if snapshot_diff %}
+  <section class="frosted rounded-[24px] border border-white/70 bg-white/64 px-6 py-5 dark:border-[#3a3a3a] dark:bg-[#242424]/98 mb-6">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8] uppercase tracking-widest">Porownanie</p>
+        <h2 class="mt-2 text-[22px] font-semibold text-[#151313] dark:text-[#f2f2f2]">Zmiany wzgledem poprzedniego snapshotu</h2>
+      </div>
+      <p class="mono text-[13px] text-[#75685f] dark:text-[#b8b8b8]">{{ previous_snapshot.created_at|date:"d.m.Y H:i" }}</p>
+    </div>
+    {% if snapshot_diff.has_changes %}
+      <div class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+          <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Nowe</p>
+          <p class="mt-1 text-2xl font-semibold">{{ snapshot_diff.added|length }}</p>
+        </div>
+        <div class="rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+          <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Usuniete</p>
+          <p class="mt-1 text-2xl font-semibold">{{ snapshot_diff.removed|length }}</p>
+        </div>
+        <div class="rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+          <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Zmiany IP</p>
+          <p class="mt-1 text-2xl font-semibold">{{ snapshot_diff.ip_changed|length }}</p>
+        </div>
+        <div class="rounded-[18px] border border-[#e9ded3] bg-white/45 px-4 py-3 dark:border-[#343434] dark:bg-[#2f2f2f]">
+          <p class="text-[12px] text-[#75685f] dark:text-[#b8b8b8]">Status</p>
+          <p class="mt-1 text-2xl font-semibold">{{ snapshot_diff.status_changed|length }}</p>
+        </div>
+      </div>
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div>
+          <p class="text-[14px] font-semibold mb-2">Nowe urzadzenia</p>
+          {% for item in snapshot_diff.added %}
+            <p class="text-[13px] leading-5 text-[#3f3934] dark:text-[#d0d0d0]">{{ item.name }} / {{ item.ip_address|default:"-" }}</p>
+          {% empty %}
+            <p class="text-[13px] text-[#75685f] dark:text-[#b8b8b8]">Brak</p>
+          {% endfor %}
+        </div>
+        <div>
+          <p class="text-[14px] font-semibold mb-2">Zmiany IP</p>
+          {% for item in snapshot_diff.ip_changed %}
+            <p class="text-[13px] leading-5 text-[#3f3934] dark:text-[#d0d0d0]">{{ item.name }}: {{ item.old_ip }} -> {{ item.new_ip }}</p>
+          {% empty %}
+            <p class="text-[13px] text-[#75685f] dark:text-[#b8b8b8]">Brak</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p class="mt-5 text-[14px] text-[#3f3934] dark:text-[#d0d0d0]">Brak roznic wzgledem poprzedniego snapshotu.</p>
+    {% endif %}
+  </section>
+{% endif %}
+
+<div class="frosted overflow-x-auto rounded-[24px] border border-white/70 bg-white/72 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+  <table class="w-full min-w-[1040px] table-fixed">
+    <thead>
+      <tr class="border-b border-[#e4d5c7] dark:border-[#3a3a3a]">
+        <th class="w-[240px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Urzadzenie</th>
+        <th class="w-[130px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Typ</th>
+        <th class="w-[130px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">IP</th>
+        <th class="w-[180px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">MAC</th>
+        <th class="w-[110px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Status</th>
+        <th class="w-[320px] text-left px-5 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Diagnoza</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-[#e9ded3] dark:divide-[#343434]">
+      {% for item in snapshot.payload %}
+        <tr>
+          <td class="px-5 py-4 text-[14px] font-medium text-[#151313] dark:text-[#f2f2f2]">
+            {{ item.name }}
+            {% if item.vendor %}
+              <p class="mt-1 text-[12px] font-normal text-[#75685f] dark:text-[#b8b8b8]">{{ item.vendor }}</p>
+            {% endif %}
+          </td>
+          <td class="px-5 py-4 text-[13px] text-[#3f3934] dark:text-[#d0d0d0]">{{ item.device_type }}</td>
+          <td class="px-5 py-4 mono text-[13px] text-[#4f463f] dark:text-[#d6d6d6]">{{ item.ip_address|default:"-" }}</td>
+          <td class="px-5 py-4 mono text-[13px] text-[#4f463f] dark:text-[#d6d6d6]">{{ item.mac_address }}</td>
+          <td class="px-5 py-4 text-[13px]">
+            {% if item.is_blacklisted %}
+              <span class="text-red-600">blacklist</span>
+            {% elif item.is_known %}
+              <span class="text-[#16a34a]">znane</span>
+            {% else %}
+              <span class="text-red-500">nieznane</span>
+            {% endif %}
+          </td>
+          <td class="px-5 py-4 text-[13px] leading-5 text-[#3f3934] dark:text-[#d0d0d0]">{{ item.host_diagnosis|default:"-" }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6" class="px-6 py-14 text-center text-[14px] text-[#8c7d70] dark:text-[#777]">Snapshot nie zawiera urzadzen.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

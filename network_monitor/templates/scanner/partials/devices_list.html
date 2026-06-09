@@ -1,0 +1,125 @@
+<div class="frosted rounded-[24px] border border-white/70 bg-white/72 dark:border-[#3a3a3a] dark:bg-[#242424]/98">
+  <table class="w-full table-fixed">
+    <thead>
+      <tr class="border-b border-[#e4d5c7] dark:border-[#3a3a3a]">
+        <th class="w-[30%] text-left px-4 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Urzadzenie</th>
+        <th class="w-[12%] text-left px-3 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">IP</th>
+        <th class="w-[12%] text-left px-3 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Typ</th>
+        <th class="w-[22%] text-left px-3 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Diagnoza</th>
+        <th class="w-[10%] text-left px-3 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Status</th>
+        <th class="w-[8%] text-left px-3 py-4 text-[12px] text-[#5f5147] dark:text-[#d2d2d2] font-semibold uppercase tracking-widest">Czas</th>
+        <th class="w-[6%] px-3 py-4"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-[#e9ded3] dark:divide-[#343434]">
+      {% for device in devices %}
+      <tr class="hover:bg-white/80 dark:hover:bg-[#2d2d2d] transition-colors">
+        <td class="px-4 py-4 align-top">
+          <form hx-post="{% url 'update_device_label' device.pk %}"
+                hx-target="#devices-table"
+                hx-swap="innerHTML"
+                class="space-y-1.5">
+            {% csrf_token %}
+            <div class="flex min-w-0 items-center gap-2">
+              <input type="text"
+                     name="label"
+                     value="{{ device.label }}"
+                     placeholder="{{ device.hostname|default:'Nazwa urzadzenia' }}"
+                     class="min-w-0 flex-1 text-[15px] font-semibold text-[#151313] dark:text-[#f3f3f3] bg-transparent border border-transparent hover:border-[#d8c6b8] dark:hover:border-[#555] focus:border-[#151313] dark:focus:border-[#8a8a8a] rounded-full px-3 py-1.5 outline-none" />
+              <button type="submit"
+                      class="hidden lg:inline-flex shrink-0 rounded-full border border-[#d8c6b8] dark:border-[#555] px-3 py-1.5 text-[12px] text-[#4f463f] dark:text-[#d6d6d6] hover:text-[#151313] dark:hover:text-white bg-white/55 hover:bg-white/90 dark:bg-[#2f2f2f] dark:hover:bg-[#3a3a3a]">
+                zapisz
+              </button>
+            </div>
+          </form>
+          <p class="px-3 mono text-[12px] text-[#5f5147] dark:text-[#c4c4c4] truncate">{{ device.mac_address }}</p>
+          {% if device.hostname or device.vendor %}
+            <p class="px-3 text-[12px] text-[#75685f] dark:text-[#b2b2b2] truncate">
+              {{ device.hostname|default:"" }}{% if device.hostname and device.vendor %} / {% endif %}{{ device.vendor|default:"" }}
+            </p>
+          {% endif %}
+        </td>
+        <td class="px-3 py-4 align-top mono text-[13px] font-medium text-[#4f463f] dark:text-[#d6d6d6] truncate">{{ device.ip_address|default:"-" }}</td>
+        <td class="px-3 py-4 align-top">
+          <span class="inline-flex max-w-full rounded-full border border-[#d8c6b8] dark:border-[#555] bg-white/50 dark:bg-[#2f2f2f] px-3 py-1 text-[13px] font-medium text-[#3f3934] dark:text-[#e0e0e0] truncate">
+            {{ device.get_device_type_display }}
+          </span>
+        </td>
+        <td class="px-3 py-4 align-top">
+          <p class="clamp-2 text-[13px] leading-5 text-[#3f3934] dark:text-[#d0d0d0]">
+            {{ device.host_diagnosis|default:"Brak diagnozy. Uruchom skanowanie sieci." }}
+          </p>
+        </td>
+        <td class="px-3 py-4 align-top">
+          {% if device.is_blacklisted %}
+            <span class="inline-flex items-center gap-1.5 text-[13px] text-red-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0"></span>
+              <span class="truncate">blacklist</span>
+            </span>
+          {% elif device.is_known %}
+            <span class="inline-flex items-center gap-1.5 text-[13px] text-[#16a34a]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] shrink-0"></span>
+              <span class="truncate">znane</span>
+            </span>
+          {% else %}
+            <span class="inline-flex items-center gap-1.5 text-[13px] text-red-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0"></span>
+              <span class="truncate">nieznane</span>
+            </span>
+          {% endif %}
+        </td>
+        <td class="px-3 py-4 align-top mono text-[12px] text-[#5f5147] dark:text-[#c4c4c4] truncate">{{ device.last_seen|date:"H:i" }}</td>
+        <td class="px-3 py-4 align-top text-right">
+          <details class="relative inline-block text-left">
+            <summary class="list-none cursor-pointer rounded-full border border-[#d8c6b8] dark:border-[#555] bg-white/58 px-3 py-2 text-[13px] text-[#3f3934] dark:text-[#e0e0e0] hover:text-[#151313] dark:hover:text-white hover:bg-white/90 dark:bg-[#2f2f2f] dark:hover:bg-[#3a3a3a] transition-colors">
+              ...
+            </summary>
+            <div class="frosted absolute right-0 z-[500] mt-2 w-48 rounded-[18px] border border-white/80 dark:border-[#555] bg-white/95 dark:bg-[#2b2b2b]/98 p-1 shadow-xl">
+              <a href="{% url 'device_detail' device.pk %}"
+                 class="block rounded-[14px] px-3 py-2 text-left text-[13px] text-[#3f3934] dark:text-[#e0e0e0] hover:bg-[#f6eee6] dark:hover:bg-[#3a3a3a]">
+                Informacje
+              </a>
+              <form method="post" action="{% url 'scan_device_ports' device.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full rounded-[14px] px-3 py-2 text-left text-[13px] text-[#3f3934] dark:text-[#e0e0e0] hover:bg-[#f6eee6] dark:hover:bg-[#3a3a3a]">
+                  Skanuj porty
+                </button>
+              </form>
+              <form method="post" action="{% url 'toggle_device_blacklist' device.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full rounded-[14px] px-3 py-2 text-left text-[13px] {% if device.is_blacklisted %}text-[#3f3934] dark:text-[#e0e0e0]{% else %}text-red-500{% endif %} hover:bg-[#f6eee6] dark:hover:bg-[#3a3a3a]">
+                  {% if device.is_blacklisted %}Usun blacklist{% else %}Dodaj blacklist{% endif %}
+                </button>
+              </form>
+              {% if device.is_known %}
+                <button hx-post="{% url 'mark_device_unknown' device.pk %}"
+                        hx-target="#devices-table"
+                        hx-swap="innerHTML"
+                        hx-include="[name=csrfmiddlewaretoken]"
+                        class="w-full rounded-[14px] px-3 py-2 text-left text-[13px] text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30">
+                  Oznacz nieznane
+                </button>
+              {% else %}
+                <button hx-post="{% url 'mark_device_known' device.pk %}"
+                        hx-target="#devices-table"
+                        hx-swap="innerHTML"
+                        hx-include="[name=csrfmiddlewaretoken]"
+                        class="w-full rounded-[14px] px-3 py-2 text-left text-[13px] text-[#16a34a] hover:bg-green-50 dark:hover:bg-green-950/30">
+                  Oznacz znane
+                </button>
+              {% endif %}
+            </div>
+          </details>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="px-6 py-14 text-center text-[14px] text-[#8c7d70] dark:text-[#777]">
+          Brak urzadzen - uruchom skanowanie
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% csrf_token %}

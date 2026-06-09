@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\devices",
+    "\\network_monitor",
+    "\\scanner",
+    "\\templates",
+    "\\templates\\registration"
+  ],
+  "SelectedNode": "\\network_monitor\\settings.py",
+  "PreviewInSolutionExplorer": false
+}
